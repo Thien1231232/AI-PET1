@@ -77,7 +77,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         input = EditText(this).apply {
             hint = "Nói gì đó với mình..."
             textSize = 16f
-            singleLine = false
+            isSingleLine = false
             minLines = 1
             maxLines = 3
         }
