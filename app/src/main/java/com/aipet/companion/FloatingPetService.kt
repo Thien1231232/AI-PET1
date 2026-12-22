@@ -23,7 +23,7 @@ import kotlin.math.abs
 
 class FloatingPetService : Service() {
     private lateinit var windowManager: WindowManager
-    private var petView: TextView? = null
+    private var petView: ImageView? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
     private var petTts: TextToSpeech? = null
