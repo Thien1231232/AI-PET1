@@ -14,6 +14,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
+import android.widget.ImageView
 import android.widget.Toast
 import android.speech.tts.TextToSpeech
 import java.util.Locale
@@ -64,18 +65,17 @@ class FloatingPetService : Service() {
                 petTts?.language = Locale("vi", "VN")
             }
         }
-        val bubble = TextView(this).apply {
-            text = "🐾"
-            textSize = 29f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            typeface = Typeface.DEFAULT_BOLD
+        val bubble = ImageView(this).apply {
+            setImageResource(R.drawable.ai_pet_mascot)
+            scaleType = ImageView.ScaleType.CENTER_CROP
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(Color.rgb(94, 117, 245))
                 setStroke(3, Color.WHITE)
             }
+            clipToOutline = true
             elevation = 10f
+            contentDescription = "AI PET - chạm để trò chuyện"
         }
         petView = bubble
         val params = WindowManager.LayoutParams(
