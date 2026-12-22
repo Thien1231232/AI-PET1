@@ -41,7 +41,7 @@ class FloatingPetService : Service() {
                 try {
                     val reply = AIClient.proactive()
                     mainHandler.post {
-                        petView?.text = PetMood.face(reply.emotion)
+                        // Mascot image is static in v0.2
                         showThought(reply.text)
                         if (reply.text.isNotBlank()) {
                             Toast.makeText(this@FloatingPetService, reply.text, Toast.LENGTH_LONG).show()
